@@ -1,0 +1,8 @@
+# Copy to ~/.dbt/profiles.yml (or run dbt with --profiles-dir .)
+plainfold_date_starter:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: plainfold_date_starter.duckdb
+      threads: 1

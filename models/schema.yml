@@ -1,0 +1,49 @@
+version: 2
+
+seeds:
+  - name: us_federal_holidays
+    description: US federal holidays, observed dates (weekday only), 2026-2028, from usbizdays 1.0.1.
+    columns:
+      - name: holiday_date
+        data_tests: [unique, not_null]
+  - name: nyse_closures
+    description: NYSE weekday closures, 2026-2028, from usbizdays 1.0.1.
+    columns:
+      - name: closure_date
+        data_tests: [unique, not_null]
+
+models:
+  - name: dim_date
+    description: One row per day between vars start_date and end_date.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: quarter
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4]}}
+      - name: month
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}
+      - name: day_of_week
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7]}}
+      - name: is_weekend
+        data_tests: [not_null]
+      - name: iso_week
+        data_tests:
+          - accepted_values: {arguments: {values: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53]}}
+      - name: retail_quarter
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4]}}
+      - name: retail_month
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}
+      - name: retail_week_of_year
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53]}}
+      - name: retail_week_of_month
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5]}}

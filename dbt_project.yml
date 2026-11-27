@@ -1,0 +1,28 @@
+name: plainfold_date_starter
+version: "1.0.0"
+config-version: 2
+profile: plainfold_date_starter
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  start_date: "2026-01-01"   # first day of dim_date
+  end_date: "2028-12-31"     # last day of dim_date
+  holiday_data_start: "2026-01-01"  # the seeds cover this range; holiday flags are NULL outside it
+  holiday_data_end: "2028-12-31"
+
+seeds:
+  plainfold_date_starter:
+    us_federal_holidays:
+      +column_types: {holiday_date: date, holiday_name: varchar}
+    nyse_closures:
+      +column_types: {closure_date: date, closure_name: varchar}
+
+models:
+  plainfold_date_starter:
+    +materialized: table

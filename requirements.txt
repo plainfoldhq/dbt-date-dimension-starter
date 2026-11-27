@@ -1,0 +1,7 @@
+dbt-core==1.12.7
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+retailcal==1.0.1
+holidays==0.109
+usbizdays==1.0.1
+pytest==9.2.0

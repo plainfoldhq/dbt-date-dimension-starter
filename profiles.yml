@@ -1,0 +1,8 @@
+# Used by CI and by `dbt ... ` run from this folder. DuckDB file path can be overridden.
+plainfold_date_starter:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('PLAINFOLD_DUCKDB_PATH', 'plainfold_date_starter.duckdb') }}"
+      threads: 1
